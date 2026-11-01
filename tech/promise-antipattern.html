@@ -20,8 +20,9 @@
         <meta name="twitter:site" content="@_xheldon">
         <meta name="twitter:creator" content="@_xheldon">
         
-        <meta property="og:title"
-          content="「译」 Promise 反面模式 - Xheldon Blog">
+        <meta name="twitter:title" content="「译」 Promise 反面模式 - Xheldon Blog">
+        <meta name="twitter:description" content="最近在看Promise相关的东西，看到了这篇文章，觉得很不错，遂记录下来。 Promises本身是很简单的，前提是你得找得到头绪，下面是几个关于 Promise 的容易困惑的知识点来验证你是否真的掌握了Promise。其中的几个真的曾经让我抓狂过。 嵌套 Promises 你有一捆的 Promise">
+        <meta property="og:title" content="「译」 Promise 反面模式 - Xheldon Blog">
         
           <meta property="og:type" content="article">
           
@@ -41,7 +42,7 @@
                           <meta property="og:description" content="最近在看Promise相关的东西，看到了这篇文章，觉得很不错，遂记录下来。 Promises本身是很简单的，前提是你得找得到头绪，下面是几个关于 Promise 的容易困惑的知识点来验证你是否真的掌握了Promise。其中的几个真的曾经让我抓狂过。 嵌套 Promises 你有一捆的 Promise">
                           <meta name="twitter:image" content="https://www.xheldon.com/img/logo.png">
                           <meta property="og:image" content="https://www.xheldon.com/img/logo.png">
-                                      <meta property="og:url" content="https://www.xheldon.com/tech/promise-antipattern.html">
+                                      <meta property="og:url" content="https://www.xheldon.com/tech/promise-antipattern">
                                       <meta property="og:site_name" content="Xheldon Blog">
                                       <meta property="og:locale" content="zh_CN">
                                       <!-- 首页 about 和 donate 不显示广告 -->
@@ -77,16 +78,16 @@
                                       <!-- <link rel="manifest" href="/js/manifest.json"> -->
                                       <link rel="shortcut icon" href="/img/favicon.ico">
                                       <link rel="canonical"
-                                        href="https://www.xheldon.com/tech/promise-antipattern.html">
-                                      <link rel="alternate" hreflang="zh-CN" href="https://www.xheldon.com/tech/promise-antipattern.html">
-                                      <link rel="alternate" hreflang="en" href="https://www.xheldon.com/en/tech/promise-antipattern.html">
-                                      <link rel="alternate" hreflang="ja" href="https://www.xheldon.com/ja/tech/promise-antipattern.html">
-                                      <link rel="alternate" hreflang="ko" href="https://www.xheldon.com/ko/tech/promise-antipattern.html">
-                                      <link rel="alternate" hreflang="x-default" href="https://www.xheldon.com/tech/promise-antipattern.html">
+                                        href="https://www.xheldon.com/tech/promise-antipattern">
+                                      <link rel="alternate" hreflang="zh-CN" href="https://www.xheldon.com/tech/promise-antipattern">
+                                      <link rel="alternate" hreflang="en" href="https://www.xheldon.com/en/tech/promise-antipattern">
+                                      <link rel="alternate" hreflang="ja" href="https://www.xheldon.com/ja/tech/promise-antipattern">
+                                      <link rel="alternate" hreflang="ko" href="https://www.xheldon.com/ko/tech/promise-antipattern">
+                                      <link rel="alternate" hreflang="x-default" href="https://www.xheldon.com/tech/promise-antipattern">
 
                                       
                                       
-                                      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「译」 Promise 反面模式","description":"最近在看Promise相关的东西，看到了这篇文章，觉得很不错，遂记录下来。 Promises本身是很简单的，前提是你得找得到头绪，下面是几个关于 Promise 的容易困惑的知识点来验证你是否真的掌握了Promise。其中的几个真的曾经让我抓狂过。 嵌套 Promises 你有一捆的 Promise","image":"https://www.xheldon.com/img/logo.png","url":"https://www.xheldon.com/tech/promise-antipattern.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.xheldon.com/tech/promise-antipattern.html"},"datePublished":"2016-03-04T14:43:12.000Z","dateModified":"2016-03-04T14:43:12.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"Xheldon","url":"https://www.xheldon.com/about/"},"publisher":{"@type":"Person","name":"Xheldon","url":"https://www.xheldon.com/"}}</script>
+                                      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「译」 Promise 反面模式","description":"最近在看Promise相关的东西，看到了这篇文章，觉得很不错，遂记录下来。 Promises本身是很简单的，前提是你得找得到头绪，下面是几个关于 Promise 的容易困惑的知识点来验证你是否真的掌握了Promise。其中的几个真的曾经让我抓狂过。 嵌套 Promises 你有一捆的 Promise","image":"https://www.xheldon.com/img/logo.png","url":"https://www.xheldon.com/tech/promise-antipattern","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.xheldon.com/tech/promise-antipattern"},"datePublished":"2016-03-04T14:43:12.000Z","dateModified":"2016-03-04T14:43:12.000Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"Xheldon","url":"https://www.xheldon.com/about/"},"publisher":{"@type":"Person","name":"Xheldon","url":"https://www.xheldon.com/"}}</script>
                                       
 
                                       <!-- Bootstrap Core CSS -->
@@ -161,10 +162,10 @@
     <i class="fa fa-globe"></i> <span class="lang-current">中文</span> <i class="fa fa-angle-down"></i>
   </a>
   <ul class="lang-menu">
-        <li class="lang-item active"><a href="/tech/promise-antipattern.html" hreflang="zh-CN">中文</a></li>
-        <li class="lang-item"><a href="/en/tech/promise-antipattern.html" hreflang="en">English</a></li>
-        <li class="lang-item"><a href="/ja/tech/promise-antipattern.html" hreflang="ja">日本語</a></li>
-        <li class="lang-item"><a href="/ko/tech/promise-antipattern.html" hreflang="ko">한국어</a></li>
+        <li class="lang-item active"><a href="/tech/promise-antipattern" hreflang="zh-CN">中文</a></li>
+        <li class="lang-item"><a href="/en/tech/promise-antipattern" hreflang="en">English</a></li>
+        <li class="lang-item"><a href="/ja/tech/promise-antipattern" hreflang="ja">日本語</a></li>
+        <li class="lang-item"><a href="/ko/tech/promise-antipattern" hreflang="ko">한국어</a></li>
       </ul>
 </li>
             <li class="search-icon">
@@ -523,7 +524,7 @@
           本文最先发布在:
           <a
             style="color: #ccc"
-            href="https://www.xheldon.com/tech/promise-antipattern.html"
+            href="https://www.xheldon.com/tech/promise-antipattern"
             title="「译」 Promise 反面模式"
           >
             「译」 Promise 反面模式 - Xheldon Blog
@@ -536,7 +537,7 @@
           
           <li class="previous">
             <a
-              href="/tech/git-command.html"
+              href="/tech/git-command"
               data-toggle="tooltip"
               data-placement="top"
               title="git 常用命令总结"
@@ -548,7 +549,7 @@
            
           <li class="next">
             <a
-              href="/tech/weibo-jssdk.html"
+              href="/tech/weibo-jssdk"
               data-toggle="tooltip"
               data-placement="top"
               title="新浪微博JS SDK API的使用"
@@ -587,7 +588,7 @@
 <section style="margin-bottom: 20px;">
     <h5>博主说：</h5>
     <div>
-        <img style="float: right; max-width: 120px; max-height: 120px; margin-right: 5px; margin-top: -45px;" src="/img/gwechat.png" />
+        <img style="float: right; max-width: 120px; max-height: 120px; margin-right: 5px; margin-top: -45px;" src="/img/gwechat.png" alt="" />
         我常常希望在面对人生中一些关键抉择的时候，有人可以告诉我最佳的做法，让我不至于白白浪费宝贵的时间。推己及人，我因此经常写博客，以期在浩渺无垠的互联网中的这个小小角落里记录下对于我来说只有一次的人生经历，希望能够帮到那些希望得到帮助的人。
     </div>
     <hr>
